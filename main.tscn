@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c33voaitgtfl5"]
+
+[ext_resource type="PackedScene" uid="uid://dx8tua5jfdmuq" path="res://control_node_card.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://qsr2rohhsqoh" path="res://word_tile.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c5gdthuck0tts" path="res://scripts/drop_zone.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dsvfm0vtqkyhq" path="res://template.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dfrea1by55fm6" path="res://dialogue/text_box.tscn" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://cbl8qx402tumm" path="res://dialogue/dialog_test.gd" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://d3cjchua7ncqs" path="res://dialogue/input_box.tscn" id="7_272bh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
+size = Vector2(230, 274)
+
+[node name="Main" type="Node2D" unique_id=396263960]
+
+[node name="TextBox" parent="." unique_id=1573746159 instance=ExtResource("5_7mycd")]
+offset_left = 220.0
+offset_top = 136.0
+offset_right = 257.0
+offset_bottom = 176.0
+
+[node name="WordTile" parent="." unique_id=398724305 instance=ExtResource("2_0xm2m")]
+offset_left = 287.0
+offset_top = 251.0
+offset_right = 364.0
+offset_bottom = 274.0
+label_text = "John Doe"
+tile_type = 1
+
+[node name="GoalArea" type="Area2D" parent="." unique_id=2072060868]
+script = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalArea" unique_id=1898677454]
+position = Vector2(1019, 493)
+shape = SubResource("RectangleShape2D_ip871")
+
+[node name="WordTiles" type="Node" parent="." unique_id=227413697]
+
+[node name="Card" parent="." unique_id=1070492807 instance=ExtResource("1_ig7tw")]
+offset_left = 507.0
+offset_top = 229.0
+offset_right = 667.0
+offset_bottom = 444.0
+
+[node name="Template" parent="." unique_id=459015729 instance=ExtResource("4_1bvp3")]
+offset_left = 911.0
+offset_top = 230.0
+offset_right = 911.0
+offset_bottom = 230.0
+
+[node name="DialogTest" type="Node2D" parent="." unique_id=2001761847]
+position = Vector2(530, 160)
+script = ExtResource("6_272bh")
+
+[node name="Node2D" parent="." unique_id=1852701516 instance=ExtResource("7_272bh")]
+position = Vector2(220, 339)

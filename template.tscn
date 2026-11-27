@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dsvfm0vtqkyhq"]
+
+[ext_resource type="Script" uid="uid://c5gdthuck0tts" path="res://scripts/drop_zone.gd" id="1_dejbu"]
+[ext_resource type="PackedScene" uid="uid://b02q6kpt1ywrv" path="res://draggable.tscn" id="1_nvpb1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
+size = Vector2(105, 45)
+
+[node name="Template" type="Control" unique_id=459015729]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Draggable" parent="." unique_id=1607536758 instance=ExtResource("1_nvpb1")]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1772716532]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1964971024]
+layout_mode = 2
+text = "this is"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=748852323]
+script = ExtResource("1_dejbu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1319075969]
+position = Vector2(127, 21)
+shape = SubResource("RectangleShape2D_ip871")
+
+[node name="Node" type="Node" parent="." unique_id=1546061663]

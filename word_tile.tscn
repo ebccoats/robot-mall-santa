@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://qsr2rohhsqoh"]
+
+[ext_resource type="Script" uid="uid://2dndt8khhkof" path="res://scripts/word_tile.gd" id="1_5b5g4"]
+[ext_resource type="PackedScene" uid="uid://b02q6kpt1ywrv" path="res://draggable.tscn" id="2_5b5g4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxrmi"]
+size = Vector2(77, 40)
+
+[node name="WordTile" type="PanelContainer" unique_id=398724305]
+anchors_preset = -1
+anchor_right = 0.062000003
+anchor_bottom = 0.062000003
+offset_right = -31.424004
+offset_bottom = -0.1760025
+script = ExtResource("1_5b5g4")
+
+[node name="Draggable" parent="." unique_id=1607536758 instance=ExtResource("2_5b5g4")]
+
+[node name="Label" type="Label" parent="." unique_id=1994254249]
+layout_mode = 2
+text = "test label"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=223227500]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=284842305]
+position = Vector2(37, 20)
+shape = SubResource("RectangleShape2D_hxrmi")

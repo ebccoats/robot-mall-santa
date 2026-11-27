@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dx8tua5jfdmuq"]
+
+[ext_resource type="PackedScene" uid="uid://b02q6kpt1ywrv" path="res://draggable.tscn" id="1_l5mgq"]
+[ext_resource type="Texture2D" uid="uid://bv72yuurwaoxg" path="res://card.png" id="2_mpcic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ip871"]
+size = Vector2(159, 219)
+
+[node name="Card" type="Control" unique_id=1070492807]
+custom_minimum_size = Vector2(160, 215)
+layout_mode = 3
+anchor_right = 0.13900001
+anchor_bottom = 0.33200002
+offset_right = -0.12802124
+offset_bottom = -0.13601685
+
+[node name="Draggable" parent="." unique_id=1607536758 instance=ExtResource("1_l5mgq")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=540078720]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=683287790]
+position = Vector2(79.5, 109.5)
+shape = SubResource("RectangleShape2D_ip871")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=131821854]
+texture = ExtResource("2_mpcic")
+offset = Vector2(80, 108.5)

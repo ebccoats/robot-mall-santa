@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b02q6kpt1ywrv"]
+
+[ext_resource type="Script" uid="uid://bdttsgac7ejj3" path="res://scripts/draggable.gd" id="1_23t8e"]
+
+[node name="Draggable" type="Node" unique_id=1607536758]
+script = ExtResource("1_23t8e")

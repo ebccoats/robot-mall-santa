@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d3cjchua7ncqs"]
+
+[ext_resource type="Script" uid="uid://bdplhmhtwfnba" path="res://dialogue/text_input.gd" id="1_kqjfc"]
+
+[node name="InputBox" type="Node2D" unique_id=1852701516]
+script = ExtResource("1_kqjfc")
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=2043157988]
+offset_right = 278.0
+offset_bottom = 117.0
+
+[node name="Label" type="Label" parent="." unique_id=562688081]
+offset_top = 169.0
+offset_right = 278.0
+offset_bottom = 262.0
+
+[node name="Button" type="Button" parent="." unique_id=1021957453]
+offset_left = 197.0
+offset_top = 125.0
+offset_right = 273.0
+offset_bottom = 156.0
+text = "send"
