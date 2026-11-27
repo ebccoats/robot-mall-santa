@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://disidc07cwjf"]
+
+[ext_resource type="PackedScene" uid="uid://dfrea1by55fm6" path="res://dialogue/text_box.tscn" id="1_xgctr"]
+[ext_resource type="Texture2D" uid="uid://ldgj6yramn20" path="res://assets/santa-mouthshut.png" id="4_1kwsd"]
+[ext_resource type="Script" uid="uid://c5rq8kr768r32" path="res://santa-talk.gd" id="5_g7jtv"]
+[ext_resource type="Texture2D" uid="uid://g8hsq8p20uau" path="res://assets/santaless-mallbg.jpeg" id="6_k6y1p"]
+[ext_resource type="Script" uid="uid://cbl8qx402tumm" path="res://dialogue/dialog_test.gd" id="6_xerpa"]
+[ext_resource type="PackedScene" uid="uid://d3cjchua7ncqs" path="res://dialogue/input_box.tscn" id="7_wipo2"]
+
+[node name="Main" type="Node2D" unique_id=396263960]
+
+[node name="TextBox" parent="." unique_id=1573746159 instance=ExtResource("1_xgctr")]
+offset_left = 220.0
+offset_top = -128.0
+offset_right = 257.0
+offset_bottom = -88.0
+
+[node name="WordTiles" type="Node" parent="." unique_id=227413697]
+
+[node name="DialogTest" type="Node2D" parent="." unique_id=2001761847]
+position = Vector2(458, 39)
+script = ExtResource("6_xerpa")
+
+[node name="InputBox" parent="." unique_id=1852701516 node_paths=PackedStringArray("speech_bubble_target_node") instance=ExtResource("7_wipo2")]
+z_index = 3
+position = Vector2(450, 493)
+speech_bubble_target_node = NodePath("../DialogTest")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=570669184]
+z_index = 5
+position = Vector2(587, 314)
+scale = Vector2(0.41502276, 0.41502273)
+texture = ExtResource("4_1kwsd")
+script = ExtResource("5_g7jtv")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1737639792]
+z_index = -1
+position = Vector2(607.00006, -9)
+scale = Vector2(1.3787446, 1.3789043)
+texture = ExtResource("6_k6y1p")

@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
+*.env*
+*.DS_Store*
 .godot/
 /android/

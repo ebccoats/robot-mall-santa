@@ -2,6 +2,8 @@ extends Node
 
 @onready var text_box_scene = preload("res://dialogue/text_box.tscn")
 
+signal talking_changed(is_talking: bool)
+
 var use_gemini: bool = true 
 
 var history: Array = []
@@ -37,6 +39,7 @@ func _show_text_box() -> void:
 
 func _on_text_box_finished_displaying() -> void:
 	can_advance_line = true
+	talking_changed.emit(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -105,6 +108,7 @@ func _on_chat_completed(result, response_code, _headers, body, line: String, pos
 	elif typeof(parsed) == TYPE_DICTIONARY and parsed.has("error"):
 		reply = str(parsed["error"])
 
+	talking_changed.emit(true)
 	_show_line(reply, position)
 
 
