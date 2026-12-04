@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cjnu1kf0m1vgc"]
+
+[ext_resource type="Script" uid="uid://c2p7ljp47uk8x" path="res://responsive_design/fake_menu.gd" id="1_63lsb"]
+[ext_resource type="PackedScene" uid="uid://dfrea1by55fm6" path="res://dialogue/text_box.tscn" id="2_c3lya"]
+
+[node name="MenuDemo" type="Node" unique_id=1338303995]
+script = ExtResource("1_63lsb")
+
+[node name="TopBar" parent="." unique_id=1573746159 instance=ExtResource("2_c3lya")]
+offset_right = 1876.0
+offset_bottom = 68.0
+
+[node name="BurgerMenu" parent="." unique_id=698581853 instance=ExtResource("2_c3lya")]
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 36.0

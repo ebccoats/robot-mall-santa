@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://disidc07cwjf"]
 
-[ext_resource type="PackedScene" uid="uid://dfrea1by55fm6" path="res://dialogue/text_box.tscn" id="1_xgctr"]
 [ext_resource type="Texture2D" uid="uid://ldgj6yramn20" path="res://assets/santa-mouthshut.png" id="4_1kwsd"]
 [ext_resource type="Script" uid="uid://c5rq8kr768r32" path="res://santa-talk.gd" id="5_g7jtv"]
 [ext_resource type="Texture2D" uid="uid://g8hsq8p20uau" path="res://assets/santaless-mallbg.jpeg" id="6_k6y1p"]
@@ -8,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://d3cjchua7ncqs" path="res://dialogue/input_box.tscn" id="7_wipo2"]
 
 [node name="Main" type="Node2D" unique_id=396263960]
+metadata/_edit_vertical_guides_ = [1919.0]
+metadata/_edit_horizontal_guides_ = [1082.0]
 
 [node name="WordTiles" type="Node" parent="." unique_id=227413697]
 
@@ -33,11 +34,17 @@ position = Vector2(607.00006, -9)
 scale = Vector2(1.3787446, 1.3789043)
 texture = ExtResource("6_k6y1p")
 
-[node name="BoxContainer" type="BoxContainer" parent="." unique_id=1141845038]
+[node name="Control" type="Control" parent="." unique_id=1058664080]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=18106626]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-alignment = 1
-vertical = true
-
-[node name="TextBox" parent="BoxContainer" unique_id=1573746159 instance=ExtResource("1_xgctr")]
-layout_mode = 2
+texture = ExtResource("6_k6y1p")
+expand_mode = 1

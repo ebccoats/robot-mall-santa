@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func display_text(text_to_display: String) -> void:
 	text = text_to_display
-	var anchor := global_position
+	var anchor := position
 	var authored_height := size.y
 	modulate.a = 0
 	label.text = text_to_display
@@ -32,7 +32,7 @@ func display_text(text_to_display: String) -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
 		await get_tree().process_frame
 
-	global_position = anchor
+	position = anchor
 	label.text = ""
 	custom_minimum_size.y = authored_height
 	size = Vector2(custom_minimum_size.x, authored_height)

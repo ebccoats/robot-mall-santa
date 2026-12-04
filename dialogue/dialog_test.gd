@@ -9,3 +9,5 @@ const lines: Array[String] = [
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("secondary_click"):
 		DialogueManager.start_dialog(global_position, lines)
+	
+

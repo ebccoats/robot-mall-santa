@@ -1,4 +1,5 @@
-extends Sprite2D
+# extends TextureRect
+extends Sprite3D
 
 @onready var mouth_open: Texture2D = preload("res://assets/santa-mouthopen.png")
 @onready var mouth_closed: Texture2D = preload("res://assets/santa-mouthshut.png")
@@ -29,3 +30,4 @@ func _on_talking_changed(is_talking: bool) -> void:
 	if not is_talking:
 		_mouth_open = false
 		texture = mouth_closed
+

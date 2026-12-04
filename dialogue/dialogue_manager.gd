@@ -14,16 +14,18 @@ var current_line_index = 0
 
 var text_box
 var text_box_position: Vector2
+var text_box_parent: Node
 
 var is_dialog_active = false
 var can_advance_line = false
 
-func start_dialog(position: Vector2, lines: Array[String]) -> void:
+func start_dialog(position: Vector2, lines: Array[String], parent: Node = null) -> void:
 	if is_dialog_active:
 		return
 	
 	dialog_lines = lines
 	text_box_position = position
+	text_box_parent = parent
 	_show_text_box()
 
 	is_dialog_active = true
@@ -31,8 +33,14 @@ func start_dialog(position: Vector2, lines: Array[String]) -> void:
 func _show_text_box() -> void:
 	text_box = text_box_scene.instantiate()
 	text_box.finished_displaying.connect(_on_text_box_finished_displaying)
-	get_tree().root.add_child(text_box)
-	text_box.global_position = text_box_position
+
+	if is_instance_valid(text_box_parent):
+		text_box_parent.add_child(text_box)
+		text_box.position = text_box_position
+	else:
+		get_tree().root.add_child(text_box)
+		text_box.global_position = text_box_position
+
 	text_box.display_text(dialog_lines[current_line_index])
 	can_advance_line = false
 
@@ -59,18 +67,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show_text_box()
 
 
-func ask(line: String, position: Vector2) -> void:
+func ask(line: String, position: Vector2, parent: Node = null) -> void:
 	if not use_gemini:
-		start_dialog(position, [line])
+		start_dialog(position, [line], parent)
 		return
 	if waiting:
 		return
 	waiting = true
-	_show_line("...", position)
+	_show_line("...", position, parent)
 
 	var http := HTTPRequest.new()
 	add_child(http)
-	http.request_completed.connect(_on_chat_completed.bind(line, position, http))
+	http.request_completed.connect(_on_chat_completed.bind(line, position, parent, http))
 	var body := JSON.stringify({ "message": line, "history": history })
 	var err := http.request(
 		_chat_url(),
@@ -82,7 +90,7 @@ func ask(line: String, position: Vector2) -> void:
 	if err != OK:
 		waiting = false
 		http.queue_free()
-		_show_line("Could not send that.", position)
+		_show_line("Could not send that.", position, parent)
 
 
 func _chat_url() -> String:
@@ -91,7 +99,7 @@ func _chat_url() -> String:
 	return "http://127.0.0.1:3000/api/chat"
 
 
-func _on_chat_completed(result, response_code, _headers, body, line: String, position: Vector2, http: HTTPRequest) -> void:
+func _on_chat_completed(result, response_code, _headers, body, line: String, position: Vector2, parent: Node, http: HTTPRequest) -> void:
 	http.queue_free()
 	waiting = false
 	var reply := "The request failed (%s)." % response_code
@@ -109,17 +117,17 @@ func _on_chat_completed(result, response_code, _headers, body, line: String, pos
 		reply = str(parsed["error"])
 
 	talking_changed.emit(true)
-	_show_line(reply, position)
+	_show_line(reply, position, parent)
 
 
 
-func _show_line(line: String, position: Vector2) -> void:
+func _show_line(line: String, position: Vector2, parent: Node = null) -> void:
 	if is_instance_valid(text_box):
 		text_box.queue_free()
 	
 	is_dialog_active = false
 	current_line_index = 0
-	start_dialog(position, [line])
+	start_dialog(position, [line], parent)
 
 
 
