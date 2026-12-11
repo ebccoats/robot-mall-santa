@@ -19,6 +19,7 @@ html {
 	width: 100%;
 	height: 100%;
 	height: 100dvh;
+	background-color: #000000;
 	overflow: hidden;
 	overscroll-behavior: none;
 }
@@ -31,6 +32,7 @@ body {
 	width: 100%;
 	height: 100%;
 	height: 100dvh;
+	background-color: #000000;
 	overflow: hidden;
 	touch-action: none;
 	overscroll-behavior: none;
@@ -38,6 +40,8 @@ body {
 
 #canvas {
 	display: block;
+	width: 100% !important;
+	height: 100% !important;
 }
 
 #canvas:focus {
@@ -85,6 +89,14 @@ body {
 	max-width: 80vw;
 }
 
+@font-face {
+	font-family: "Silkscreen";
+	src: url("Silkscreen-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
 #intro-dialog {
 	position: fixed;
 	inset: 0;
@@ -97,6 +109,15 @@ body {
 	gap: 12px;
 	padding: 16px;
 	touch-action: auto;
+}
+
+#intro-greeting {
+	margin: 0;
+	font-family: "Silkscreen", monospace;
+	font-size: 16px;
+	font-weight: 400;
+	text-align: center;
+	color: #222222;
 }
 
 #intro-santa {
@@ -113,6 +134,7 @@ body {
 	</head>
 	<body>
 		<div id="intro-dialog" role="dialog" aria-modal="true" aria-label="Automated Mall Santa">
+			<p id="intro-greeting">seasons greetings from cultured.computer</p>
 			<img id="intro-santa" src="smilesanta.png" width="380" height="380" alt="Automated Mall Santa">
 			<button id="intro-dismiss" type="button">Talk to Santa</button>
 		</div>
@@ -133,7 +155,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":330632,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":348220,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -149,17 +171,6 @@ const engine = new Engine(GODOT_CONFIG);
 	let statusMode = '';
 
 	introDismiss.addEventListener('click', () => {
-		if (window.matchMedia('(pointer: coarse)').matches && !document.fullscreenElement && !document.webkitFullscreenElement) {
-			try {
-				const root = document.documentElement;
-				const res = root.requestFullscreen
-					? root.requestFullscreen({ navigationUI: 'hide' })
-					: root.webkitRequestFullscreen?.();
-				res?.catch?.(() => {});
-			} catch (_err) {
-				// Ignore on browsers that disallow fullscreen (e.g., iPhone Safari).
-			}
-		}
 		introDialog.remove();
 		if (canvas) {
 			canvas.focus();
