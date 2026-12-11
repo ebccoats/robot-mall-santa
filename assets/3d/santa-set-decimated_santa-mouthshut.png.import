@@ -2,24 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byory2a8k273a"
-path.s3tc="res://.godot/imported/santa-mall-backdrop2_TexturesCom_ConcreteWornPaint0107_S.png-5042a20bdcb6f758b6d2e4276e81ae9e.s3tc.ctex"
+uid="uid://471bbitqbgp"
+path="res://.godot/imported/santa-set-decimated_santa-mouthshut.png-fc4f4e95af594cb710f4f1ffbb794810.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
-"md5": "b2030bd3f7038aa4ed78f19c87bb8739"
+"md5": "773f9359c02bcdc638918d5ae2e0b9b2"
 }
 
 [deps]
 
-source_file="res://assets/3d/santa-mall-backdrop2_TexturesCom_ConcreteWornPaint0107_S.png"
-dest_files=["res://.godot/imported/santa-mall-backdrop2_TexturesCom_ConcreteWornPaint0107_S.png-5042a20bdcb6f758b6d2e4276e81ae9e.s3tc.ctex"]
+source_file="res://assets/3d/santa-set-decimated_santa-mouthshut.png"
+dest_files=["res://.godot/imported/santa-set-decimated_santa-mouthshut.png-fc4f4e95af594cb710f4f1ffbb794810.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

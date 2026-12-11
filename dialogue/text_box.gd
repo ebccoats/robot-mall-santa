@@ -4,7 +4,7 @@ extends MarginContainer
 @onready var timer = $LetterDisplayTimer
 @onready var padding: MarginContainer = $MarginContainer
 
-const MAX_WIDTH = 256
+const MAX_WIDTH = 400
 
 var text: String = ""
 var letter_index = 0
@@ -20,22 +20,41 @@ func _ready() -> void:
 
 func display_text(text_to_display: String) -> void:
 	text = text_to_display
-	var anchor := position
-	var authored_height := size.y
 	modulate.a = 0
 	label.text = text_to_display
 
 	await get_tree().process_frame
-	custom_minimum_size.x = min(size.x, MAX_WIDTH)
+	var effective_max: float = MAX_WIDTH
+	var parent_control := get_parent() as Control
+	if parent_control:
+		effective_max = minf(MAX_WIDTH, parent_control.size.x - 48.0)
 
-	if size.x > MAX_WIDTH:
+	var final_width := minf(size.x, effective_max)
+	if size.x > effective_max:
+		var pad_x: float = (
+			padding.get_theme_constant("margin_left")
+			+ padding.get_theme_constant("margin_right")
+		)
+		var font: Font = label.get_theme_font("font")
+		var font_size: int = label.get_theme_font_size("font_size")
+		var wrapped: Vector2 = font.get_multiline_string_size(
+			text_to_display,
+			HORIZONTAL_ALIGNMENT_LEFT,
+			effective_max - pad_x,
+			font_size
+		)
+
+		final_width = minf(ceilf(wrapped.x) + pad_x + 2.0, effective_max)
+		custom_minimum_size.x = final_width
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 		await get_tree().process_frame
+	else:
+		custom_minimum_size.x = final_width
 
-	position = anchor
+	custom_minimum_size = Vector2(final_width, size.y)
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 	label.text = ""
-	custom_minimum_size.y = authored_height
-	size = Vector2(custom_minimum_size.x, authored_height)
 	await get_tree().process_frame
 
 	modulate.a = 1
@@ -61,6 +80,3 @@ func _display_letter() -> void:
 func _on_letter_display_timer_timeout():
 	_display_letter()
 
-func _one_line_height() -> float:
-	var line_height = label.get_theme_font("font").get_height(label.get_theme_font_size("font_size"))
-	return line_height + padding.get_theme_constant("margin_top") + padding.get_theme_constant("margin_bottom")

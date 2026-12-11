@@ -4,7 +4,7 @@ extends Node2D
 @onready var label: Label = $Label
 @onready var button: Button = $Button
 
-@export var speech_bubble_target_node: Node2D
+@export var speech_bubble_target_node: Control
 
 # Must be kept on node as member variable or Godot will garbage collect it
 var _js_submit_cb: JavaScriptObject
@@ -32,7 +32,7 @@ func _on_textEdit_text_entered() -> void:
 
 	label.text = "you said:" + text_edit.text
 	text_edit.text = ""
-	DialogueManager.ask(line, speech_bubble_target_node.position, speech_bubble_target_node.get_parent())
+	DialogueManager.ask(line, speech_bubble_target_node)
 
 func _setup_web_input() -> void:
 	# hide in-canvas controls on web
@@ -48,14 +48,30 @@ func _setup_web_input() -> void:
 		(function () {
 			if (document.getElementById('santa-chat-form')) return;
 
+			const vk = navigator.virtualKeyboard;
+			let useVirtualKeyboard = false;
+			if (vk && 'overlaysContent' in vk) {
+				try {
+					vk.overlaysContent = true;
+					useVirtualKeyboard = true;
+				} catch (_err) {
+					useVirtualKeyboard = false;
+				}
+			}
+
 			const form = document.createElement('form');
 			form.id = 'santa-chat-form';
 			form.style.cssText = `
 				position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
 				display: flex; gap: 8px; padding: 10px;
-				padding-bottom: calc(10px + env(safe-area-inset-bottom));
+				padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
 				background: rgba(0, 0, 0, 0.75);
 				touch-action: auto; pointer-events: auto;
+				will-change: transform;
+				${useVirtualKeyboard
+					? 'transform: translate3d(0, calc(-1 * max(0px, env(keyboard-inset-height, 0px) - env(safe-area-inset-bottom, 0px))), 0);'
+					: 'transform: translate3d(0, 0, 0); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);'
+				}
 			`;
 
 			const input = document.createElement('input');
@@ -77,7 +93,7 @@ func _setup_web_input() -> void:
 				background: #c62828; color: #fff; cursor: pointer;
 			`;
 
-			// stop taps and keysrokes from bubbling up to Godot canvas
+			// stop taps and keystrokes from bubbling up to Godot canvas
 			for (const evt of ['keydown', 'keyup', 'keypress', 'mousedown', 'pointerdown', 'touchstart']) {
 				form.addEventListener(evt, (e) => e.stopPropagation());
 			}
@@ -86,7 +102,7 @@ func _setup_web_input() -> void:
 				e.preventDefault();
 				const text = input.value.trim();
 				if (!text) return;
-				input.value = ''
+				input.value = '';
 				input.blur(); // dismiss mobile keyboard after sending
 				if (window.godotSubmitChat) window.godotSubmitChat(text);
 			});
@@ -94,20 +110,49 @@ func _setup_web_input() -> void:
 			form.append(input, btn);
 			document.body.appendChild(form);
 
-			const updatePosition = () => {
-				const vv = window.visualViewport;
-				if (!vv) return;
-				const offset = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-				form.style.bottom = `${offset}px`;
-				form.style.paddingBottom = offset > 0
-					? '10px'
-					: 'calc(10px + env(safe-area-inset-bottom))';
-			};
-
 			const ac = new AbortController();
 			form._abort = ac;
-			window.visualViewport?.addEventListener('resize', updatePosition, { signal: ac.signal });
-			window.visualViewport?.addEventListener('scroll', updatePosition, { signal: ac.signal });
+
+			if (!useVirtualKeyboard) {
+				let rafId = 0;
+				let lastShift = 0;
+
+				const applyPosition = () => {
+					rafId = 0;
+					const vv = window.visualViewport;
+					if (!vv) return;
+					if (window.scrollY !== 0 || window.scrollX !== 0) {
+						window.scrollTo(0, 0);
+					}
+					const keyboardInset = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+					const safeBottom = Math.max(0, (parseFloat(getComputedStyle(form).paddingBottom) || 10) - 10);
+					const shift = keyboardInset > 0 ? Math.max(0, keyboardInset - safeBottom) : 0;
+					if (Math.abs(shift - lastShift) < 0.5) return;
+					lastShift = shift;
+					form.style.transform = `translate3d(0, ${-shift}px, 0)`;
+				};
+
+				const schedulePosition = () => {
+					if (!rafId) {
+						rafId = window.requestAnimationFrame(applyPosition);
+					}
+				};
+
+				ac.signal.addEventListener('abort', () => {
+					if (rafId) window.cancelAnimationFrame(rafId);
+				});
+
+				window.visualViewport?.addEventListener('resize', schedulePosition, { signal: ac.signal });
+				window.visualViewport?.addEventListener('scroll', schedulePosition, { signal: ac.signal });
+				input.addEventListener('focus', () => {
+					window.scrollTo(0, 0);
+					schedulePosition();
+				}, { signal: ac.signal });
+				input.addEventListener('blur', () => {
+					window.scrollTo(0, 0);
+					schedulePosition();
+				}, { signal: ac.signal });
+			}
 
 		})();
 	""", true)
@@ -122,4 +167,4 @@ func _on_web_submit(args: Array) -> void:
 		return
 
 	label.text = "you said: " + line
-	DialogueManager.ask(line, speech_bubble_target_node.position, speech_bubble_target_node.get_parent())
+	DialogueManager.ask(line, speech_bubble_target_node)

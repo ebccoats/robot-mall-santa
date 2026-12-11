@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dphdynvj0egm6"]
+
+[ext_resource type="Texture2D" uid="uid://6o2st33fke6r" path="res://assets/robo-santa-body.png" id="1_6f6i4"]
+[ext_resource type="Texture2D" uid="uid://do73c1owkd67q" path="res://assets/robo-santa-beard.png" id="2_iumxw"]
+[ext_resource type="Texture2D" uid="uid://b8tu4hi70s45b" path="res://assets/robo-santa-head.png" id="3_kfk1n"]
+[ext_resource type="Texture2D" uid="uid://brrcugxfvm355" path="res://assets/robo-santa-eyes.png" id="4_pfdo0"]
+[ext_resource type="Texture2D" uid="uid://b2j87ipkjbpmy" path="res://assets/robo-santa-mouthsmile.png" id="5_8kesy"]
+[ext_resource type="Texture2D" uid="uid://b12c0gkefwqim" path="res://assets/robo-santa-bigsmile.png" id="6_m68yg"]
+[ext_resource type="Texture2D" uid="uid://bchy7yhijqjkb" path="res://assets/robo-santa-mouthopen.png" id="7_2k0kf"]
+[ext_resource type="Texture2D" uid="uid://b5n0088fjdn6g" path="res://assets/robo-santa-mouthshut.png" id="8_f2ku7"]
+[ext_resource type="Texture2D" uid="uid://cwraa67mh0tq6" path="res://assets/robo-santa-chibi.png" id="9_m376p"]
+[ext_resource type="Texture2D" uid="uid://o0cs1th1465y" path="res://assets/santa-bg-painted.png" id="11_iumxw"]
+[ext_resource type="Script" uid="uid://c5rq8kr768r32" path="res://santa-talk.gd" id="11_santa_talk"]
+
+[node name="Node2D" type="Node2D" unique_id=480180737]
+
+[node name="Santa" type="Node2D" parent="." unique_id=1769063312]
+scale = Vector2(1.35, 1.35)
+script = ExtResource("11_santa_talk")
+
+[node name="body" type="Sprite2D" parent="Santa" unique_id=1118213847]
+texture = ExtResource("1_6f6i4")
+
+[node name="beard" type="Sprite2D" parent="Santa" unique_id=131053969]
+texture = ExtResource("2_iumxw")
+
+[node name="head" type="Sprite2D" parent="Santa" unique_id=790149442]
+texture = ExtResource("3_kfk1n")
+
+[node name="eyes" type="Sprite2D" parent="Santa/head" unique_id=846073452]
+texture = ExtResource("4_pfdo0")
+
+[node name="smile" type="Sprite2D" parent="Santa/head" unique_id=77439277]
+visible = false
+texture = ExtResource("5_8kesy")
+
+[node name="bigsmile" type="Sprite2D" parent="Santa/head" unique_id=278341062]
+visible = false
+texture = ExtResource("6_m68yg")
+
+[node name="mouthopen" type="Sprite2D" parent="Santa/head" unique_id=1208526567]
+visible = false
+texture = ExtResource("7_2k0kf")
+
+[node name="mouthshut" type="Sprite2D" parent="Santa/head" unique_id=2068184861]
+texture = ExtResource("8_f2ku7")
+
+[node name="chibi" type="Sprite2D" parent="Santa/head" unique_id=1037139855]
+visible = false
+texture = ExtResource("9_m376p")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=429257719]
+z_index = -1
+scale = Vector2(2.21, 2.21)
+texture = ExtResource("11_iumxw")

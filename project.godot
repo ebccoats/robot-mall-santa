@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Robot Santa"
-run/main_scene="uid://c8ku77garsdc2"
-config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/name="Automated Mall Santa"
+run/main_scene="uid://ckc0d78ki3kuq"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+config/icon="uid://ct0n4snlqgykk"
 
 [autoload]
 
@@ -53,4 +54,5 @@ enter_text={
 
 [rendering]
 
-rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

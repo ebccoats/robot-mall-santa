@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://ckc0d78ki3kuq"]
+
+[ext_resource type="PackedScene" uid="uid://crselv56twd7o" path="res://responsive_design/keyboard_guide.tscn" id="1_m3f2f"]
+[ext_resource type="PackedScene" uid="uid://d3cjchua7ncqs" path="res://dialogue/input_box.tscn" id="2_yqtfk"]
+[ext_resource type="PackedScene" uid="uid://dphdynvj0egm6" path="res://santa-2d.tscn" id="12_rgocy"]
+
+[node name="MallScene" type="Control" unique_id=891042987]
+custom_maximum_size = Vector2(2911, 1607)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpeechBubbleSlot" type="Control" parent="." unique_id=941091098]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.27
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="keyboard-guide" parent="." unique_id=593149288 instance=ExtResource("1_m3f2f")]
+visible = false
+layout_mode = 1
+
+[node name="Control" type="Control" parent="." unique_id=2006975757]
+custom_minimum_size = Vector2(250, 250)
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 210.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control2" type="Control" parent="Control" unique_id=731088270]
+custom_minimum_size = Vector2(345, 175)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -179.0
+offset_top = -175.0
+offset_right = 166.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Control" type="Control" parent="Control/Control2" unique_id=1278391359]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -207.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="InputBox" parent="Control/Control2/Control" unique_id=1852701516 node_paths=PackedStringArray("speech_bubble_target_node") instance=ExtResource("2_yqtfk")]
+position = Vector2(-123.5, 43)
+speech_bubble_target_node = NodePath("../../../../SpeechBubbleSlot")
+
+[node name="centered2d" type="Control" parent="." unique_id=961219485]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="centered2d" unique_id=1886058272]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Node2D" parent="centered2d/Control" unique_id=480180737 instance=ExtResource("12_rgocy")]
+scale = Vector2(0.41, 0.41)

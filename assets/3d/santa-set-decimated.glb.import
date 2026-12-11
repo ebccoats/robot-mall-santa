@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dxnra4icww3pv"
-path="res://.godot/imported/santa-mall-backdrop2.glb-86fb42f84be788b56682346af666a3bd.scn"
+uid="uid://derboqvrq5qmp"
+path="res://.godot/imported/santa-set-decimated.glb-3b5e19652fa7a33505fce57667f43a0b.scn"
 
 [deps]
 
-source_file="res://assets/3d/santa-mall-backdrop2.glb"
-dest_files=["res://.godot/imported/santa-mall-backdrop2.glb-86fb42f84be788b56682346af666a3bd.scn"]
+source_file="res://assets/3d/santa-set-decimated.glb"
+dest_files=["res://.godot/imported/santa-set-decimated.glb-3b5e19652fa7a33505fce57667f43a0b.scn"]
 
 [params]
 

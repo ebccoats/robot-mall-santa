@@ -1,0 +1,313 @@
+/*
+ * craigslist-proto.css
+ * Classic stripped-down Craigslist stylesheet for low-fi UI prototyping.
+ * Constraints:
+ * - No pointer-over state styling
+ * - No drop shadows, rounded corners, motion effects, or multi-stop fills
+ * - Preserves native form controls and browser focus rings
+ * - Removable without breaking bare-HTML reading order
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Typography & hierarchy */
+
+h1 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.25;
+  margin: 0 0 8px 0;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin: 12px 0 6px 0;
+}
+
+h3 {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin: 10px 0 4px 0;
+}
+
+p {
+  margin: 0 0 8px 0;
+}
+
+.cl-prose {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+
+/* Links: always underlined, classic blue / visited purple */
+
+a {
+  color: #0000EE;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #551A8B;
+}
+
+/* Structural bars (header, breadcrumbs, footer) */
+
+.cl-bar {
+  background-color: #eeeeee;
+  border-bottom: 1px solid #cccccc;
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.cl-footer {
+  border-bottom: 0;
+  border-top: 1px solid #cccccc;
+  justify-content: center;
+  font-size: 12px;
+  color: #666666;
+  margin-top: 16px;
+}
+
+.cl-breadcrumbs {
+  font-size: 13px;
+}
+
+/* Main page shell & sidebar rail */
+
+.cl-shell {
+  display: flex;
+  align-items: flex-start;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  gap: 16px;
+}
+
+.cl-rail {
+  width: 210px;
+  flex: 0 0 210px;
+  background-color: #eeeeee;
+  border: 1px solid #cccccc;
+  padding: 8px 10px;
+}
+
+.cl-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Multi-column directory grid */
+
+.cl-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 16px;
+}
+
+.cl-section-head {
+  background-color: #eeeeee;
+  border-top: 1px solid #cccccc;
+  border-bottom: 1px solid #cccccc;
+  padding: 3px 6px;
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Dense lists & action bars */
+
+.cl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cl-list li {
+  padding: 4px 0;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.cl-list li:last-child {
+  border-bottom: 0;
+}
+
+.cl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 8px 0;
+}
+
+/* Semantic tables, definition lists, dividers, disclosures */
+
+hr {
+  border: 0;
+  border-top: 1px solid #cccccc;
+  margin: 10px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+th,
+td {
+  border: 1px solid #cccccc;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #eeeeee;
+  font-weight: bold;
+}
+
+dl {
+  margin: 8px 0;
+}
+
+dt {
+  font-weight: bold;
+  margin-top: 6px;
+}
+
+dd {
+  margin: 0 0 4px 0;
+}
+
+details {
+  border: 1px solid #cccccc;
+  padding: 6px 8px;
+  margin: 8px 0;
+}
+
+summary {
+  font-weight: bold;
+}
+
+/* Forms: keep native browser borders/chrome untouched */
+
+fieldset {
+  border: 1px solid #cccccc;
+  padding: 8px 10px;
+  margin: 10px 0;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 4px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.cl-field {
+  margin: 6px 0;
+}
+
+.cl-main .cl-field {
+  max-width: 420px;
+}
+
+.cl-field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.cl-field input[type="text"],
+.cl-field input[type="email"],
+.cl-field input[type="search"],
+.cl-field input[type="number"],
+.cl-field input[type="url"],
+.cl-field input[type="date"],
+.cl-field select,
+.cl-field textarea {
+  width: 100%;
+}
+
+/* Metadata, status, and structural placeholders */
+
+.cl-meta {
+  color: #666666;
+  font-size: 12px;
+}
+
+.cl-ok {
+  color: #007700;
+  font-weight: bold;
+}
+
+.cl-error {
+  color: #990000;
+  border: 1px solid #990000;
+  background-color: #ffffff;
+  padding: 6px 8px;
+  margin: 8px 0;
+}
+
+.cl-placeholder {
+  border: 1px dashed #999999;
+  background-color: #eeeeee;
+  color: #666666;
+  padding: 12px;
+  margin: 8px 0;
+  max-width: 480px;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Narrow viewport stacking */
+
+@media (max-width: 720px) {
+  .cl-shell {
+    flex-direction: column;
+  }
+
+  .cl-rail {
+    width: 100%;
+    flex: auto;
+  }
+}

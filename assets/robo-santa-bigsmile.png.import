@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chv5ifx81u04v"
-path.s3tc="res://.godot/imported/santa-mall-backdrop2_santa-mouthshut.png-e20846a9816150c8a754466e08ce70bf.s3tc.ctex"
+uid="uid://b12c0gkefwqim"
+path="res://.godot/imported/robo-santa-bigsmile.png-168b319f5b74cd387498cca89ecb8f94.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "773f9359c02bcdc638918d5ae2e0b9b2"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/3d/santa-mall-backdrop2_santa-mouthshut.png"
-dest_files=["res://.godot/imported/santa-mall-backdrop2_santa-mouthshut.png-e20846a9816150c8a754466e08ce70bf.s3tc.ctex"]
+source_file="res://assets/robo-santa-bigsmile.png"
+dest_files=["res://.godot/imported/robo-santa-bigsmile.png-168b319f5b74cd387498cca89ecb8f94.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

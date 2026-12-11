@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjp0prbj0v1f7"
-path="res://.godot/imported/index.icon.png-c615af856eabc03ca93d51f6a8f07b60.ctex"
+uid="uid://bpc6k1n13p0ek"
+path="res://.godot/imported/smilesanta.png-f3abfd5f184a7cee79d9d80261723816.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://web/index.icon.png"
-dest_files=["res://.godot/imported/index.icon.png-c615af856eabc03ca93d51f6a8f07b60.ctex"]
+source_file="res://assets/smilesanta.png"
+dest_files=["res://.godot/imported/smilesanta.png-f3abfd5f184a7cee79d9d80261723816.ctex"]
 
 [params]
 

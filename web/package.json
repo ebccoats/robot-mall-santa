@@ -1,0 +1,17 @@
+{
+  "name": "robot-mall-santa-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "publish-profile": "node scripts/publish-profile.mjs",
+    "publish-profile:dry-run": "node scripts/publish-profile.mjs --dry-run",
+    "profile-status": "node scripts/publish-profile.mjs --status"
+  },
+  "dependencies": {
+    "@cultured_computer/sight": "0.10.5"
+  }
+}
